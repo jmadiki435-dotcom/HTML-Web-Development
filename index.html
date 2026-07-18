@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <title>Chart.js Tutorial</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef3f8;
+      color: #333
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, .2)
+    }
+
+    header h1 {
+      font-size: 30px
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none
+    }
+
+    nav li {
+      margin-left: 24px
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold
+    }
+
+    nav a:hover {
+      color: #ffd54f
+    }
+
+    .hero {
+      text-align: center;
+      padding: 40px 20px
+    }
+
+    .hero h2 {
+      font-size: 36px;
+      color: #1e3c72
+    }
+
+    .hero p {
+      margin-top: 10px;
+      color: #666
+    }
+
+    .chart-container {
+      width: 90%;
+      max-width: 900px;
+      margin: 20px auto
+    }
+
+    .chart-card {
+      background: #fff;
+      padding: 25px;
+      margin-bottom: 30px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .08)
+    }
+
+    .chart-card h2 {
+      margin-bottom: 15px;
+      color: #1e3c72
+    }
+
+    canvas {
+      width: 100% !important;
+      height: 350px !important
+    }
+
+    footer {
+      background: #1e3c72;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>📊 Chart.js Dashboard</h1>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Analytics</a></li>
+        <li><a href="#">Reports</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <section class="hero">
+    <h2>Business Analytics Dashboard</h2>
+    <p>Visualize Revenue, Expenses and Profit using Chart.js.</p>
+  </section>
+  <div class="chart-container">
+    <div class="chart-card">
+      <h2>Line Chart</h2><canvas id="myChart1"></canvas>
+    </div>
+    <div class="chart-card">
+      <h2>Bar Chart</h2><canvas id="myChart2"></canvas>
+    </div>
+    <div class="chart-card">
+      <h2>Pie Chart</h2><canvas id="myChart3"></canvas>
+    </div>
+  </div>
+  <footer>© 2026 Chart.js Dashboard | Created by Harry</footer>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const ctx1 = document.getElementById('myChart1');
+    const ctx2 = document.getElementById('myChart2');
+    const ctx3 = document.getElementById('myChart3');
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+    const revenue = [50000, 60000, 55000, 70000, 75000, 80000];
+    const expenses = [30000, 35000, 32000, 40000, 42000, 45000];
+    const profit = [20000, 25000, 23000, 30000, 33000, 35000];
+    new Chart(ctx1, {
+      type: 'line', data: {
+        labels: months, datasets: [
+          { label: 'Revenue', data: revenue, borderColor: '#2563eb', backgroundColor: '#2563eb', tension: .3, fill: false },
+          { label: 'Expenses', data: expenses, borderColor: '#dc2626', backgroundColor: '#dc2626', tension: .3, fill: false },
+          { label: 'Profit', data: profit, borderColor: '#16a34a', backgroundColor: '#16a34a', tension: .3, fill: false }
+        ]
+      }
+    });
+    new Chart(ctx2, { type: 'bar', data: { labels: months, datasets: [{ label: 'Revenue', data: revenue, backgroundColor: '#2563eb' }] } });
+    new Chart(ctx3, { type: 'pie', data: { labels: ['Reinvestment 40%', 'Salary 35%', 'Miscelleneous 25%'], datasets: [{ data: [40, 35, 25], backgroundColor: ['blue', 'red', 'green'] }] } });
+  </script>
+</body>
+
+</html>
